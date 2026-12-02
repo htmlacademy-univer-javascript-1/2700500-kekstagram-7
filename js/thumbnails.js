@@ -1,3 +1,5 @@
+import { openBigPicture } from './fullscreen.js';
+
 // 1. Создание одной миниатюры (DOM-элемента)
 const createPictureElement = (pictureData) => {
   const template = document.querySelector('#picture').content;
@@ -11,6 +13,11 @@ const createPictureElement = (pictureData) => {
   img.alt = pictureData.description;
   likes.textContent = pictureData.likes;
   comments.textContent = pictureData.comments;
+
+  pictureElement.addEventListener('click', (evt) => {
+    evt.preventDefault();
+    openBigPicture(pictureData);
+  });
 
   return pictureElement;
 };
