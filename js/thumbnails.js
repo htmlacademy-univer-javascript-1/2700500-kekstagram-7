@@ -12,6 +12,8 @@ const createPictureElement = (pictureData) => {
   likes.textContent = pictureData.likes;
   comments.textContent = pictureData.comments;
 
+  // Обработчик клика удален
+
   return pictureElement;
 };
 
