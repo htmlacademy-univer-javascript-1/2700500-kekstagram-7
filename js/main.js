@@ -1,3 +1,4 @@
+import { openBigPicture } from './fullscreen.js';
 import { renderThumbnails } from './thumbnails.js';
 import { getRandomInteger, getRandomArrayElement } from './util.js';
 import { NAMES, MESSAGES, DESCRIPTIONS } from './data.js';
@@ -34,3 +35,26 @@ const createPhoto = (index) => {
 
 const photos = Array.from({ length: 25 }, (_, index) => createPhoto(index));
 renderThumbnails(photos);
+// Делегирование клика на контейнер с картинками
+document.querySelector('.pictures').addEventListener('click', (evt) => {
+  // Ищем ближайшую карточку (миниатюру), по которой кликнули
+  const pictureElement = evt.target.closest('.picture');
+
+  // Если кликнули не по карточке, выходим
+  if (!pictureElement) {
+    return;
+  }
+
+  evt.preventDefault(); // Отменяем переход по ссылке
+
+  // Находим индекс карточки в массиве, чтобы взять данные
+  // (поскольку мы отрисовали карточки по порядку, индекс совпадает)
+  const allPictures = Array.from(document.querySelectorAll('.picture'));
+  const index = allPictures.indexOf(pictureElement);
+
+  // Берем данные из массива photos по индексу
+  const pictureData = photos[index];
+
+  // Открываем окно
+  openBigPicture(pictureData);
+});
