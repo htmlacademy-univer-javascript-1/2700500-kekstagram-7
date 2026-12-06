@@ -1395,3 +1395,14 @@ main {
 .hidden {
   display: none;
 }
+/* Стили для валидации Pristine */
+.pristine-error {
+  color: #e90000;
+  font-size: 12px;
+  margin-top: 5px;
+  display: block;
+}
+
+.has-danger {
+  border: 2px solid #e90000 !important;
+}

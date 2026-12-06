@@ -2,6 +2,7 @@ import { openBigPicture } from './fullscreen.js';
 import { renderThumbnails } from './thumbnails.js';
 import { getRandomInteger, getRandomArrayElement } from './util.js';
 import { NAMES, MESSAGES, DESCRIPTIONS } from './data.js';
+import './form.js';
 
 const createComment = (id) => ({
   id: id,
