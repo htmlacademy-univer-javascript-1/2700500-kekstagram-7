@@ -1,62 +1,40 @@
-import { openBigPicture } from './fullscreen.js';
 import { renderThumbnails } from './thumbnails.js';
-import { getRandomInteger, getRandomArrayElement } from './util.js';
-import { NAMES, MESSAGES, DESCRIPTIONS } from './data.js';
+import { getData } from './api.js';
+import { openBigPicture } from './fullscreen.js';
 import './form.js';
 import './effects.js';
 
-const createComment = (id) => ({
-  id: id,
-  avatar: `img/avatar-${getRandomInteger(1, 6)}.svg`,
-  message: Array.from({ length: getRandomInteger(1, 2) }, () => getRandomArrayElement(MESSAGES)).join(' '),
-  name: getRandomArrayElement(NAMES),
-});
+// Переменная для хранения данных с сервера
+let loadedPhotos = [];
 
-const createComments = () => {
-  const commentsCount = getRandomInteger(0, 30);
-  const comments = [];
+// Загружаем данные с сервера
+getData()
+  .then((photos) => {
+    loadedPhotos = photos; // Сохраняем данные для обработчика клика
+    renderThumbnails(photos); // Отрисовываем миниатюры
+  })
+  .catch(() => {
+    // Обработка ошибки (пока просто игнорируем, позже добавим сообщение)
+  });
 
-  for (let i = 0; i < commentsCount; i++) {
-    comments.push(createComment(i + 1));
-  }
-
-  return comments;
-};
-
-const createPhoto = (index) => {
-  const id = index + 1;
-
-  return {
-    id: id,
-    url: `photos/${id}.jpg`,
-    description: getRandomArrayElement(DESCRIPTIONS),
-    likes: getRandomInteger(15, 200),
-    comments: createComments(),
-  };
-};
-
-const photos = Array.from({ length: 25 }, (_, index) => createPhoto(index));
-renderThumbnails(photos);
-// Делегирование клика на контейнер с картинками
+// Делегирование клика для открытия полноэкранного режима
 document.querySelector('.pictures').addEventListener('click', (evt) => {
-  // Ищем ближайшую карточку (миниатюру), по которой кликнули
   const pictureElement = evt.target.closest('.picture');
-
-  // Если кликнули не по карточке, выходим
   if (!pictureElement) {
     return;
   }
 
-  evt.preventDefault(); // Отменяем переход по ссылке
+  evt.preventDefault();
 
-  // Находим индекс карточки в массиве, чтобы взять данные
-  // (поскольку мы отрисовали карточки по порядку, индекс совпадает)
+  // Находим индекс карточки в списке отрисованных элементов
   const allPictures = Array.from(document.querySelectorAll('.picture'));
   const index = allPictures.indexOf(pictureElement);
 
-  // Берем данные из массива photos по индексу
-  const pictureData = photos[index];
+  // Берем данные из загруженного массива
+  const pictureData = loadedPhotos[index];
 
-  // Открываем окно
-  openBigPicture(pictureData);
+  // Если данные найдены — открываем окно
+  if (pictureData) {
+    openBigPicture(pictureData);
+  }
 });
