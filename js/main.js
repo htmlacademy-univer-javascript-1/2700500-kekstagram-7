@@ -3,6 +3,7 @@ import { renderThumbnails } from './thumbnails.js';
 import { getRandomInteger, getRandomArrayElement } from './util.js';
 import { NAMES, MESSAGES, DESCRIPTIONS } from './data.js';
 import './form.js';
+import './effects.js';
 
 const createComment = (id) => ({
   id: id,
