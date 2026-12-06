@@ -1,4 +1,3 @@
-// 1. Создание одной миниатюры (DOM-элемента)
 const createPictureElement = (pictureData) => {
   const template = document.querySelector('#picture').content;
   const pictureElement = template.cloneNode(true);
@@ -10,15 +9,17 @@ const createPictureElement = (pictureData) => {
   img.src = pictureData.url;
   img.alt = pictureData.description;
   likes.textContent = pictureData.likes;
-  comments.textContent = pictureData.comments;
-
-  // Обработчик клика удален
+  // Если comments - массив, выводим его длину, иначе само число
+  comments.textContent = Array.isArray(pictureData.comments) ? pictureData.comments.length : pictureData.comments;
 
   return pictureElement;
 };
 
 const renderThumbnails = (pictures) => {
   const picturesContainer = document.querySelector('.pictures');
+  // Очищаем контейнер от старых карточек
+  picturesContainer.querySelectorAll('.picture').forEach((el) => el.remove());
+
   const fragment = document.createDocumentFragment();
 
   pictures.forEach((picture) => {
