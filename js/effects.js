@@ -77,7 +77,6 @@ effectsList.addEventListener('change', (evt) => {
   });
   effectLevel.value = 100;
 
-  // Сбрасываем зум (опционально, можно оставить)
   // previewImg.style.transform = 'none';
 
   if (effect === 'none') {
