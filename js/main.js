@@ -11,13 +11,12 @@ getData()
   .then((photos) => {
     loadedPhotos = photos;
     renderThumbnails(photos);
-    initFilters(photos, renderThumbnails); // Инициализация фильтров
+    initFilters(photos, renderThumbnails);
   })
   .catch(() => {
     // Обработка ошибки
   });
 
-// Делегирование клика для открытия полноэкранного режима
 document.querySelector('.pictures').addEventListener('click', (evt) => {
   const pictureElement = evt.target.closest('.picture');
   if (!pictureElement) {

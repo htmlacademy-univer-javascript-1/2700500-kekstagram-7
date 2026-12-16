@@ -27,38 +27,40 @@ const openBigPicture = (photoData) => {
   likesCount.textContent = photoData.likes;
   socialCaption.textContent = photoData.description;
 
-  // --- Показываем блоки счётчика и кнопки СРАЗУ ---
+  // Показываем блоки счётчика и кнопки
   commentCountBlock.classList.remove('hidden');
   commentsLoader.classList.remove('hidden');
-  // ------------------------------------------------
 
-  // Инициализируем счетчик показанных комментариев
   let shownCommentsCount = 5;
   const totalComments = photoData.comments.length;
 
-  // Очищаем старые комментарии
   socialComments.innerHTML = '';
 
-  // Функция для отрисовки комментариев
   const renderComments = () => {
-    socialComments.innerHTML = ''; // Очищаем список перед обновлением
+    socialComments.innerHTML = '';
     const commentsToShow = photoData.comments.slice(0, shownCommentsCount);
 
     commentsToShow.forEach((comment) => {
       const commentItem = document.createElement('li');
       commentItem.classList.add('social__comment');
 
-      commentItem.innerHTML = `
-        <img class="social__picture" src="${comment.avatar}" alt="${comment.name}" width="35" height="35">
-        <p class="social__text">${comment.message}</p>
-      `;
+      const img = document.createElement('img');
+      img.classList.add('social__picture');
+      img.src = comment.avatar;
+      img.alt = comment.name;
+      img.width = 35;
+      img.height = 35;
+
+      const text = document.createElement('p');
+      text.classList.add('social__text');
+      text.textContent = comment.message;
+
+      commentItem.append(img, text);
       socialComments.append(commentItem);
     });
 
-    // Обновляем счетчик
     commentCountBlock.innerHTML = `${Math.min(shownCommentsCount, totalComments)} из <span class="comments-count">${totalComments}</span> комментариев`;
 
-    // Скрываем кнопку, если показаны все комментарии
     if (shownCommentsCount >= totalComments) {
       commentsLoader.classList.add('hidden');
     } else {
@@ -66,16 +68,13 @@ const openBigPicture = (photoData) => {
     }
   };
 
-  // Первая отрисовка (5 комментариев)
   renderComments();
 
-  // Обработчик клика на кнопку "Загрузить ещё"
   commentsLoader.onclick = () => {
     shownCommentsCount += 5;
     renderComments();
   };
 
-  // Показываем окно
   bigPicture.classList.remove('hidden');
   document.body.classList.add('modal-open');
 

@@ -41,7 +41,6 @@ uploadInput.addEventListener('change', () => {
     const reader = new FileReader();
     reader.onload = (e) => {
       previewImg.src = e.target.result;
-      // СБРАСЫВАЕМ эффекты и масштаб для новой картинки
       previewImg.style.filter = 'none';
       previewImg.style.transform = 'scale(1)';
       effectPreviews.forEach((preview) => {
